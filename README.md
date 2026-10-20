@@ -4,6 +4,29 @@ A research prototype for studying AI interface presentation, advice-taking,
 trust-related judgments, and decision-making. Originally developed for Google
 Summer of Code 2026 with ISSR / Human-AI Organization.
 
+## Contributor and engineering scope
+
+The [GSoC final work product](docs/final-work-product.md) identifies
+**Runchu (Rachel) Wu** as the contributor with **ISSR / Human-AI Organization**.
+Her documented GSoC deliverables include the participant and researcher flows,
+configurable AI cues, typed behavioral event logging, JSON/CSV exports,
+accessibility improvements, and deterministic data-integrity checks.
+
+This repository also contains later research-tool iterations. The task banks and
+measures below belong to different versions; their counts are not interchangeable.
+
+## Version overview
+
+| Version | Implemented task set | Scope and evidence |
+| --- | --- | --- |
+| [GSoC 2026 final work product](docs/final-work-product.md) | 10 fixed transportation/drone operations trials; a separate 16-record bank was for stimulus review | Three cue-source conditions; follow/override and correctness metadata; participant/researcher flows and validated exports. See the [final snapshot](https://github.com/RunchuWu/humanai-trust-engine/tree/gsoc-2026-final). |
+| [Archived spectrum workflow (V2)](docs/research-spectrum-v2.md) | 16 everyday constraint decisions + 1 practice | Six configurable five-level cues and three appearances. These are constraint-based decisions, not open-ended judgments; existing frozen V2 studies retain this workflow. |
+| [Current English two-part workflow](docs/research-two-part.md) | 4 open judgments + 8 numerical forecasts + 2 practices | September 2026 implementation: initial/final responses, versioned display snapshots and paired exports. Eight final experience ratings are separate from the task count. |
+
+The current two-part interface comparison varies bundled cues. Configurability
+and software validation do not establish independent cue effects or participant
+research findings.
+
 **Current status (September 2026): runnable research prototype, pending independent
 material review and human piloting.** Software checks verify implementation and
 record integrity; they do not establish manipulation validity or readiness for a
@@ -131,3 +154,4 @@ are experimental stimuli, not participant data.
 
 [MIT](LICENSE). The generated avatar set includes its
 [provenance and prompts](public/research/avatars-v2/manifest.json).
+
