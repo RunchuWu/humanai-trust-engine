@@ -213,7 +213,7 @@ function csvRecordToEvent(record) {
 }
 
 function parseCsvExport(text, sourceLabel) {
-  const rows = parseCsvRows(text);
+  const rows = parseCsvRows(text.replace(/^\uFEFF/, ""));
 
   if (rows.length === 0) {
     return [];
