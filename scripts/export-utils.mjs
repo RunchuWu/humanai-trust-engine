@@ -54,6 +54,7 @@ function parseCsvRows(text) {
   let row = [];
   let cell = "";
   let inQuotes = false;
+  let closedQuote = false;
 
   for (let index = 0; index < text.length; index += 1) {
     const char = text[index];
@@ -68,6 +69,7 @@ function parseCsvRows(text) {
 
       if (char === '"') {
         inQuotes = false;
+        closedQuote = true;
         continue;
       }
 
@@ -75,7 +77,14 @@ function parseCsvRows(text) {
       continue;
     }
 
+    if (closedQuote && char !== "," && char !== "\n" && char !== "\r") {
+      throw new Error("CSV has unexpected text after a quoted field");
+    }
+
     if (char === '"') {
+      if (cell.length > 0) {
+        throw new Error("CSV has a quote inside an unquoted field");
+      }
       inQuotes = true;
       continue;
     }
@@ -83,6 +92,7 @@ function parseCsvRows(text) {
     if (char === ",") {
       row.push(cell);
       cell = "";
+      closedQuote = false;
       continue;
     }
 
@@ -91,6 +101,7 @@ function parseCsvRows(text) {
       rows.push(row);
       row = [];
       cell = "";
+      closedQuote = false;
       continue;
     }
 
